@@ -50,11 +50,16 @@ jobs:
 
       - name: Parse version and channel
         id: parse
+        # The inputs are read from the environment, not substituted into the
+        # script, so a crafted value cannot run as shell in this job.
+        env:
+          DISPATCH_VERSION: ${{ inputs.version }}
+          DISPATCH_CHANNEL: ${{ inputs.channel }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             # Manual trigger - use inputs directly
-            VERSION="${{ inputs.version }}"
-            CHANNEL="${{ inputs.channel }}"
+            VERSION="${DISPATCH_VERSION}"
+            CHANNEL="${DISPATCH_CHANNEL}"
           else
             # Tag trigger - parse from tag
             # Expected format: v{major}.{minor}.{patch}-{channel}
@@ -81,8 +86,10 @@ jobs:
             VERSION="${VERSION%-${CHANNEL}}"
           fi
 
-          # Validate version format (major.minor.patch)
-          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+          # Validate version format (major.minor.patch). [[ =~ ]] matches the
+          # whole value; grep would pass a multi-line value with one good line,
+          # and the rest would become extra lines in GITHUB_OUTPUT.
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Error: Invalid version format: ${VERSION}"
             echo "Expected format: major.minor.patch (e.g., 4.5.0)"
             echo "Tag format should be: v{major}.{minor}.{patch}-{channel}"
