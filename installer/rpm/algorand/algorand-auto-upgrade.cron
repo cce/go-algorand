@@ -12,8 +12,9 @@
 # "random_sleep" setting used to provide.
 sleep $((RANDOM % 3420))
 
-# Upgrade only the installed Algorand node package (algorand or
-# algorand-beta). Naming the package explicitly keeps the update radius
-# constrained to Algorand rather than every package enabled on the system.
-pkg=$(rpm -qa --queryformat '%{NAME}\n' algorand algorand-beta | head -n1)
+# Upgrade only the installed Algorand node package (algorand,
+# algorand-beta, algorand-nightly or algorand-dev). Naming the package
+# explicitly keeps the update radius constrained to Algorand rather than
+# every package enabled on the system.
+pkg=$(rpm -qa --queryformat '%{NAME}\n' algorand algorand-beta algorand-nightly algorand-dev | head -n1)
 [ -n "$pkg" ] && exec /usr/bin/dnf -y --refresh upgrade "$pkg"

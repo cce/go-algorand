@@ -5,11 +5,12 @@
 # Required environment variables:
 #   VERSION             - Package version (e.g., 4.5.0)
 #   CHANNEL             - Release channel (stable, beta, nightly, dev)
-#   PKG_NAME            - Base package name: "algorand" or "algorand-beta"
-#   DEVTOOLS_PKG_NAME   - Devtools package name: "algorand-devtools" or "algorand-devtools-beta"
+#   PKG_NAME            - Base package name: "algorand" or "algorand-<channel>"
+#   DEVTOOLS_PKG_NAME   - Devtools package name: "algorand-devtools" or "algorand-devtools-<channel>"
 #   TOOLSDIR                    - Directory containing devtools binaries (tools/ subdirectory)
 #   CONFLICTS_DEVTOOLS_PKG_NAME - The opposite channel variant to conflict with
-#                                 (e.g., "algorand-devtools-beta" when building "algorand-devtools")
+#                                 (e.g., "algorand-devtools-beta" when building "algorand-devtools");
+#                                 empty for nightly and dev
 
 name: ${DEVTOOLS_PKG_NAME}
 arch: ${GOARCH}

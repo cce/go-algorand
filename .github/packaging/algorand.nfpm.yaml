@@ -5,11 +5,13 @@
 # Required environment variables:
 #   VERSION         - Package version (e.g., 4.5.0)
 #   CHANNEL         - Release channel (stable, beta, nightly, dev)
-#   PKG_NAME        - Package name: "algorand" for most channels, "algorand-beta" for beta
+#   PKG_NAME        - Package name from scripts/compute_package_name.sh: "algorand"
+#                     for stable, "algorand-<channel>" otherwise
 #   DEFAULTNETWORK  - Default genesis network (mainnet, betanet, devnet)
 #   BINDIR              - Directory containing built binaries
 #   CONFLICTS_PKG_NAME  - The opposite channel variant to conflict with
-#                         (e.g., "algorand-beta" when building "algorand", and vice versa)
+#                         (e.g., "algorand-beta" when building "algorand", and vice versa);
+#                         empty for nightly and dev, which conflict with nothing
 
 name: ${PKG_NAME}
 arch: ${GOARCH}

@@ -59,7 +59,7 @@ extract_step() {
         found && /^ *run: \|/ { inrun = 1; next }
         inrun { if ($0 !~ /^          / && $0 !~ /^$/) exit; sub(/^          /, ""); print }' "${W}/release.yml"
 }
-for s in "Install pinned Linux toolchain" "Generate Debian copyright file" "Generate unattended-upgrades config"; do
+for s in "Install pinned Linux toolchain" "Compute package names" "Generate Debian copyright file" "Generate unattended-upgrades config"; do
     f="${W}/steps/$(echo "$s" | tr ' A-Z-' '_a-z_').sh"
     { echo "set -eo pipefail"; extract_step "$s"; } > "$f"
     [ "$(wc -l < "$f")" -gt 2 ] || { echo "could not extract step: $s" >&2; exit 1; }
@@ -93,11 +93,8 @@ make libsodium > /w/out/build.log 2>&1
 make ci-build >> /w/out/build.log 2>&1
 GOTOOLCHAIN=local go install github.com/goreleaser/nfpm/v2/cmd/nfpm@${NFPM_VERSION} >> /w/out/build.log 2>&1
 export GOARCH=${ARCH}
-if [ "${CHANNEL}" = beta ]; then
-    export PKG_NAME=algorand-beta DEVTOOLS_PKG_NAME=algorand-devtools-beta CONFLICTS_PKG_NAME=algorand CONFLICTS_DEVTOOLS_PKG_NAME=algorand-devtools
-else
-    export PKG_NAME=algorand DEVTOOLS_PKG_NAME=algorand-devtools CONFLICTS_PKG_NAME=algorand-beta CONFLICTS_DEVTOOLS_PKG_NAME=algorand-devtools-beta
-fi
+GITHUB_OUTPUT=/tmp/pkgnames bash /w/steps/compute_package_names.sh > /dev/null
+while IFS='=' read -r k v; do export "\$(echo "\$k" | tr a-z A-Z)=\$v"; done < /tmp/pkgnames
 export BINDIR=\$(cd "\$(find tmp/node_pkgs -type d -name bin | head -1)" && pwd)
 export TOOLSDIR=\$(cd "\$(find tmp/node_pkgs -type d -name tools | head -1)" && pwd)
 bash /w/steps/generate_debian_copyright_file.sh
