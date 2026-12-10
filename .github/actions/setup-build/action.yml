@@ -1,17 +1,14 @@
 name: 'Setup Build Environment'
 description: 'Set up Go, libsodium, and macOS build dependencies for release builds (Linux jobs install a pinned toolchain first)'
-inputs:
-  cache-prefix:
-    description: 'Cache prefix for Go caching'
-    required: false
-    default: 'release'
 runs:
   using: 'composite'
   steps:
+    # Release builds download Go modules and compile every package from
+    # source rather than restoring module or build caches another run wrote.
     - name: Set up Go
       uses: ./.github/actions/setup-go
       with:
-        cache-prefix: ${{ inputs.cache-prefix }}
+        cache: 'false'
 
     # libsodium is deliberately not cached: it is linked into the release
     # binaries, so it is rebuilt from source rather than restored from an
