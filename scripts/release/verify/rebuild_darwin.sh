@@ -105,7 +105,8 @@ for f in $(cd "${CI}" && ls ./*_darwin-universal_*.tar.gz | sed 's|^\./||'); do
     else
         echo "DIFF $f"; fail=1
     fi
-    if [ -n "${local_f}" ] && gh attestation verify "${local_f}" -R "${REPO}" --signer-workflow "${REPO}/.github/workflows/release.yml" >/dev/null 2>&1; then
+    if [ -n "${local_f}" ] && gh attestation verify "${local_f}" -R "${REPO}" --signer-workflow "${REPO}/.github/workflows/release.yml" \
+        --source-ref "refs/tags/${TAG}" --deny-self-hosted-runners >/dev/null 2>&1; then
         echo "provenance verifies: $f"
     else
         echo "provenance FAILS: $f"; fail=1

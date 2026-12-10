@@ -135,7 +135,8 @@ for f in $(cd "${CI}" && ls ./*_linux-"${ARCH}"_*.tar.gz ./*_linux-"${ARCH}"_*.d
     fi
 done
 for f in $(cd "${W}/out" && ls *.tar.gz *.deb *.rpm); do
-    if gh attestation verify "${W}/out/$f" -R "${REPO}" --signer-workflow "${REPO}/.github/workflows/release.yml" >/dev/null 2>&1; then
+    if gh attestation verify "${W}/out/$f" -R "${REPO}" --signer-workflow "${REPO}/.github/workflows/release.yml" \
+        --source-ref "refs/tags/${TAG}" --deny-self-hosted-runners >/dev/null 2>&1; then
         echo "provenance verifies: $f"
     else
         echo "provenance FAILS: $f"; fail=1
