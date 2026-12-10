@@ -7,7 +7,7 @@ if ! getent group algorand >/dev/null 2>&1; then
     groupadd --system algorand >/dev/null 2>&1 || true
 fi
 if ! getent passwd algorand >/dev/null 2>&1; then
-    useradd --system --gid algorand --home-dir /var/lib/algorand --no-create-home algorand >/dev/null 2>&1 || true
+    useradd --system --gid algorand --home-dir /var/lib/algorand --no-create-home --shell /usr/sbin/nologin algorand >/dev/null 2>&1 || true
 fi
 chown -R algorand:algorand /var/lib/algorand
 

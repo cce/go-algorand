@@ -7,4 +7,4 @@ set -e
 getent group algorand >/dev/null || \
     groupadd --system algorand >/dev/null
 getent passwd algorand >/dev/null || \
-    useradd --system --gid algorand --home-dir /var/lib/algorand --no-create-home algorand >/dev/null
+    useradd --system --gid algorand --home-dir /var/lib/algorand --no-create-home --shell /usr/sbin/nologin algorand >/dev/null
