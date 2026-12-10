@@ -197,13 +197,6 @@ contents:
     file_info:
       mode: 0644
 
-# Maintainer scripts (unified - detect deb vs rpm at runtime)
-scripts:
-  preinstall: .github/packaging/scripts/algorand-preinstall.sh
-  postinstall: .github/packaging/scripts/algorand-postinstall.sh
-  preremove: .github/packaging/scripts/algorand-preremove.sh
-  postremove: .github/packaging/scripts/algorand-postremove.sh
-
 # Debian-specific configuration
 deb:
   compression: xz
@@ -218,10 +211,23 @@ rpm:
   compression: gzip
   summary: Algorand node software
 
+# Maintainer scripts are per packager: dpkg passes them an action name and
+# rpm a count of installed versions, and a host can have both tools installed.
 overrides:
+  deb:
+    scripts:
+      preinstall: .github/packaging/scripts/deb/algorand-preinstall.sh
+      postinstall: .github/packaging/scripts/deb/algorand-postinstall.sh
+      preremove: .github/packaging/scripts/deb/algorand-preremove.sh
+      postremove: .github/packaging/scripts/deb/algorand-postremove.sh
   rpm:
     depends:
       - systemd
       - shadow-utils
       # cronie services /etc/cron.hourly, where the auto-update job is installed
       - cronie
+    scripts:
+      preinstall: .github/packaging/scripts/rpm/algorand-preinstall.sh
+      postinstall: .github/packaging/scripts/rpm/algorand-postinstall.sh
+      preremove: .github/packaging/scripts/rpm/algorand-preremove.sh
+      postremove: .github/packaging/scripts/rpm/algorand-postremove.sh

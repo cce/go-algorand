@@ -133,7 +133,7 @@ jobs:
         run: |
           # Each channel has its own package name, as in the earlier packaging
           # scripts. A nightly or dev package is then a new install on a node
-          # running another channel, which algorand-preinstall.sh refuses,
+          # running another channel, which deb/algorand-preinstall.sh refuses,
           # rather than an upgrade of the algorand package.
           PKG_NAME=$(scripts/compute_package_name.sh "$CHANNEL")
           DEVTOOLS_PKG_NAME=$(scripts/compute_package_name.sh "$CHANNEL" algorand-devtools)
