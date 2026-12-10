@@ -15,10 +15,12 @@ on:
         required: false
         type: string
 
+# Only attest-platform and finalize sign. They ask for id-token and
+# attestations write themselves, so the jobs that run third-party tools
+# (Homebrew, nfpm, osv-scanner, libsodium's autotools) cannot mint an
+# attestation that names this workflow.
 permissions:
   contents: read
-  id-token: write
-  attestations: write
 
 env:
   # Disable deadlock detection for release builds
